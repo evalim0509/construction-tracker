@@ -215,6 +215,9 @@ The client asked for an honest assessment of what could make progress figures wr
 | AC9 | Management can approve without looking | **Side-by-side review**: Approve only after opening the new photo next to the part's last photo, with the flags and its place on the plan; time spent is recorded; no "approve all" |
 | AC10 | The colour rule is fooled by dust, shadow, light | **Keep as a soft hint** (never blocks), comparing the middle of the wall with the same area of the last photo |
 
+### Phase 1 deployment (2 Dec 2026)
+Phase 1 = attendance + pay, projects + calendar + phases, bills & receipts. Decisions D1–D14, the architecture, the risk register (R1–R15) and the build checklist are in **DEPLOYMENT.md**.
+
 ## 7. How it works (technical)
 
 - **No build step.** `index.html` loads `styles.css`, `three.min.js` (3D library, MIT, bundled locally), `factory3d.js`, `sample-data.js` and `app.js`.
