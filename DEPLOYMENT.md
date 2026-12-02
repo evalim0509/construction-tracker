@@ -1,3 +1,43 @@
+# GCL Site Book — shared test version (prototype)
+
+Decided 2 Dec 2026. Before Phase 1 goes live, a **shared test version** lets a few invited people try the app together. Everything runs on **free plans**: GitHub (private repo), Supabase (free), Cloudflare Pages (free), Google Drive (free).
+
+| # | Question | Decision |
+|---|---|---|
+| T1 | Who tests, with what data | **5–20 invited people, made-up data only** (no real worker selfies or pay), so PDPA risk stays low |
+| T2 | Shared or separate data | **One shared test company** ("GCL Builders (test)"): a site manager's photo appears on management's screen |
+| T3 | Login | **Shared test logins**, one per role (e.g. manager@…, site@…, buyer@…, worker1@…), email + password handed out by you |
+| T4 | Address | **Free Cloudflare address**, e.g. `gcl-sitebook.pages.dev` (a domain can be added later) |
+| T5 | GitHub | **Make the repo private**; Cloudflare Pages deploys from it. The github.io link stops working once it is private |
+| T6 | Backups | **Export button only**: management downloads a backup file (and can save it to Google Drive from the phone's share menu); restore from the file |
+| T7 | Features | **Everything visible**, including stock and the blueprint tab |
+| T8 | Keeping data tidy | **Reset button for management**: "Reset to sample data", type RESET, export offered first |
+| T9 | Feedback | **Both**: a Feedback button in the app (page, role, phone and time attached; list for management) and a WhatsApp group |
+
+### How the test version works
+- The app files are served by Cloudflare Pages from the private repo (every push = new version; preview links; roll-back).
+- Data moves from the phone's browser into Supabase: one record per item (project, worker, attendance day, receipt…), so two testers editing different things never overwrite each other; changes from others appear within seconds (Supabase realtime). Photos go to Supabase Storage (private bucket).
+- The phone keeps a copy, so the app still opens and records with weak signal and syncs later.
+- Database rules: only logged-in test accounts can read or write; each login has a fixed role.
+
+### Risks of the test version (and what we do)
+| Risk | Mitigation |
+|---|---|
+| Shared logins: anyone with the password gets in, and you can't tell testers apart | Fixed role per login; change the passwords when testing ends; each feedback item asks for the tester's name; no real data allowed (stated on the login screen) |
+| No automatic backups (free plan) | Export button; reset to sample data if lost; nothing real is stored |
+| 1 GB photo storage, 500 MB database, project pauses after ~7 days unused | Photos compressed; storage use shown in Settings; reset clears photos; if paused, restart it in the Supabase dashboard (one click) |
+| Testers upload real people's photos or real data anyway | Login screen and first-use notice: "Test version — use made-up data only"; reset removes it |
+| Public link found by strangers | Only the shared logins can read or write anything |
+| The github.io demo stops when the repo becomes private | Testers get the new pages.dev link first; then the repo is switched to private |
+
+### Steps
+1. **You:** create a free Supabase account → new project, region **Southeast Asia (Singapore)** → send me the **Project URL** and the **anon public key** (Settings ▸ API). Never send the service-role key.
+2. **You:** create a free Cloudflare account → Workers & Pages ▸ Create ▸ Pages ▸ connect GitHub ▸ choose this repo (no build command, output folder `/`). Pick the name (e.g. gcl-sitebook).
+3. **Me:** database tables and rules, storage bucket, shared test logins, sync in the app, export/reset/feedback, login screen.
+4. **Together:** test on two phones and a laptop; then switch the GitHub repo to private and share the link + logins with testers.
+
+---
+
 # GCL Site Book — Phase 1 deployment plan
 
 Decided with the client on 2 Dec 2026 (questions D1–D12). Phase 1 ships **attendance + pay, projects + calendar + phases, and bills & receipts**. Everything else (materials & stock, blueprint progress, face-check extras beyond attendance) is Phase 2 and stays switched off in the live app.
